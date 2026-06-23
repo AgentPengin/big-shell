@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "D:/Hust/Operating system/IT3070/Tiny Shell/src/ascii_worker.cpp" "CMakeFiles/ascii_worker.dir/src/ascii_worker.cpp.obj" "gcc" "CMakeFiles/ascii_worker.dir/src/ascii_worker.cpp.obj.d"
+  "C:/Users/thinkbook/Documents/Tiny Shell/tiny-shell/src/ascii_worker.cpp" "CMakeFiles/ascii_worker.dir/src/ascii_worker.cpp.obj" "gcc" "CMakeFiles/ascii_worker.dir/src/ascii_worker.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

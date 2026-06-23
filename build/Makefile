@@ -56,10 +56,10 @@ RM = "C:\Program Files\CodeBlocks\MinGW\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "D:\Hust\Operating system\IT3070\Tiny Shell"
+CMAKE_SOURCE_DIR = "C:\Users\thinkbook\Documents\Tiny Shell\tiny-shell"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "D:\Hust\Operating system\IT3070\Tiny Shell\build"
+CMAKE_BINARY_DIR = "C:\Users\thinkbook\Documents\Tiny Shell\tiny-shell\build"
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -131,9 +131,9 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "D:\Hust\Operating system\IT3070\Tiny Shell\build\CMakeFiles" "D:\Hust\Operating system\IT3070\Tiny Shell\build\\CMakeFiles\progress.marks"
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\thinkbook\Documents\Tiny Shell\tiny-shell\build\CMakeFiles" "C:\Users\thinkbook\Documents\Tiny Shell\tiny-shell\build\\CMakeFiles\progress.marks"
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start "D:\Hust\Operating system\IT3070\Tiny Shell\build\CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\thinkbook\Documents\Tiny Shell\tiny-shell\build\CMakeFiles" 0
 .PHONY : all
 
 # The main clean target

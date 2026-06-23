@@ -134,6 +134,21 @@ std::vector<std::string> getPathExtensions()
     return extensions;
 }
 
+std::string quoteCommandLineArgument(const std::string &argument)
+{
+    std::string quoted = "\"";
+    for (char ch : argument)
+    {
+        if (ch == '"')
+        {
+            quoted += '\\';
+        }
+        quoted += ch;
+    }
+    quoted += "\"";
+    return quoted;
+}
+
 bool parseUnsignedLongStrict(const std::string &text, unsigned long &value)
 {
     if (text.empty() || !std::all_of(text.begin(), text.end(), [](unsigned char ch) {
@@ -477,6 +492,56 @@ std::string buildCommandLine(const ParsedCommand &command, bool forceCmd)
     }
 
     return command.raw;
+}
+
+bool createBackgroundSleepProcess(DWORD milliseconds, const std::string &displayCommand)
+{
+    std::vector<char> executablePath(MAX_PATH, '\0');
+    DWORD pathLength = GetModuleFileNameA(nullptr, executablePath.data(), static_cast<DWORD>(executablePath.size()));
+    if (pathLength == 0 || pathLength == executablePath.size())
+    {
+        std::cout << "Cannot resolve current executable. Windows error: " << GetLastError() << "\n";
+        return false;
+    }
+
+    std::string executable(executablePath.data(), pathLength);
+    std::string commandLine = quoteCommandLineArgument(executable) + " --internal-sleep " + std::to_string(milliseconds);
+    std::vector<char> mutableCommand(commandLine.begin(), commandLine.end());
+    mutableCommand.push_back('\0');
+
+    STARTUPINFOA startupInfo{};
+    startupInfo.cb = sizeof(startupInfo);
+
+    PROCESS_INFORMATION processInfo{};
+    BOOL created = CreateProcessA(
+        executable.c_str(),
+        mutableCommand.data(),
+        nullptr,
+        nullptr,
+        FALSE,
+        CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW,
+        nullptr,
+        nullptr,
+        &startupInfo,
+        &processInfo);
+
+    if (!created)
+    {
+        std::cout << "Cannot start background sleep. Windows error: " << GetLastError() << "\n";
+        return false;
+    }
+
+    BackgroundJob job;
+    job.pid = processInfo.dwProcessId;
+    job.processInfo = processInfo;
+    job.command = displayCommand;
+
+    EnterCriticalSection(&g_stateLock);
+    g_jobs.push_back(job);
+    LeaveCriticalSection(&g_stateLock);
+
+    std::cout << "[background] PID " << processInfo.dwProcessId << " started: " << displayCommand << "\n";
+    return true;
 }
 
 void rememberForegroundProcess(const PROCESS_INFORMATION &processInfo, const std::string &command)
@@ -1030,7 +1095,7 @@ void printHelp()
               << "  which <command>           resolve a command through PATH/PATHEXT\n"
               << "  history                   print commands entered in this session\n"
               << "  clear                     clear the console\n"
-              << "  sleep <milliseconds>      pause the shell\n";
+              << "  sleep <milliseconds>      pause the shell, or run as a background job with &\n";
 }
 
 void printBanner()
@@ -1200,6 +1265,12 @@ bool runBuiltin(const ParsedCommand &command)
                 return true;
             }
 
+            if (command.background)
+            {
+                createBackgroundSleepProcess(static_cast<DWORD>(milliseconds), command.raw);
+                return true;
+            }
+
             Sleep(static_cast<DWORD>(milliseconds));
         }
     }
@@ -1258,8 +1329,20 @@ void shutdownBackgroundJobs()
     LeaveCriticalSection(&g_stateLock);
 }
 
-int main()
+int main(int argc, char *argv[])
 {
+    if (argc == 3 && std::string(argv[1]) == "--internal-sleep")
+    {
+        unsigned long milliseconds = 0;
+        if (!parseUnsignedLongStrict(argv[2], milliseconds) || milliseconds > std::numeric_limits<DWORD>::max())
+        {
+            return EXIT_FAILURE;
+        }
+
+        Sleep(static_cast<DWORD>(milliseconds));
+        return EXIT_SUCCESS;
+    }
+
     InitializeCriticalSection(&g_stateLock);
     SetConsoleCtrlHandler(consoleControlHandler, TRUE);
 

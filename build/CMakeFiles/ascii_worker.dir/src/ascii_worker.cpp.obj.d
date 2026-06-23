@@ -1,5 +1,5 @@
 CMakeFiles/ascii_worker.dir/src/ascii_worker.cpp.obj: \
- D:\Hust\Operating\ system\IT3070\Tiny\ Shell\src\ascii_worker.cpp \
+ C:\Users\thinkbook\Documents\Tiny\ Shell\tiny-shell\src\ascii_worker.cpp \
  C:/Program\ Files/CodeBlocks/MinGW/x86_64-w64-mingw32/include/windows.h \
  C:/Program\ Files/CodeBlocks/MinGW/x86_64-w64-mingw32/include/_mingw.h \
  C:/Program\ Files/CodeBlocks/MinGW/x86_64-w64-mingw32/include/_mingw_mac.h \

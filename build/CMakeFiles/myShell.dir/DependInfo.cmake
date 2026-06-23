@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "D:/Hust/Operating system/IT3070/Tiny Shell/src/main.cpp" "CMakeFiles/myShell.dir/src/main.cpp.obj" "gcc" "CMakeFiles/myShell.dir/src/main.cpp.obj.d"
+  "C:/Users/thinkbook/Documents/Tiny Shell/tiny-shell/src/main.cpp" "CMakeFiles/myShell.dir/src/main.cpp.obj" "gcc" "CMakeFiles/myShell.dir/src/main.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.
